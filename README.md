@@ -42,3 +42,15 @@ uv run python -m unittest discover -s tests -v
 
 - See [simulation/README.md](simulation/README.md) for LIBERO environment setup, demonstration collection, ACT training/DAgger fine-tuning, evaluation, and WSP editing.
 - See [hardware/README.md](hardware/README.md) for dual xArm7 (cup handover and bowl placement) and LeRobot SO-101 (coin insertion) setup and physical safety precautions.
+
+## Citation
+
+```bibtex
+@misc{jiang2026manicycle,
+  title  = {{ManiCycle}: Closing the Loop on Policy Self-Improvement with Weight Editing},
+  author = {Jiang, Guangqi and Qu, Guanxing and Wang, Ningyue and Chen, Mengyu and
+            Jia, Jia and Xu, Huazhe and Zou, Xueyan},
+  year   = {2026},
+  url    = {https://manicycle.github.io/}
+}
+```
