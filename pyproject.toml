@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manicycle"
+version = "0.1.0"
+description = "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "pillow>=10.0",
+]
+sim = [
+    "scipy>=1.11",
+    "pillow>=10.0",
+]
+vision = [
+    "opencv-python>=4.8",
+    "trimesh>=4.0",
+]
+hardware = [
+    "opencv-python>=4.8",
+    "scipy>=1.11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = true
+default-groups = ["dev"]
+
+[tool.setuptools.packages.find]
+include = ["manicycle*", "simulation*", "hardware*"]

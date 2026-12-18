@@ -1,0 +1,44 @@
+{
+  "horizon_steps": 600,
+  "control_hz": 20,
+  "cameras": [
+    "agentview",
+    "robot0_eye_in_hand"
+  ],
+  "image_size": 224,
+  "render_size": 384,
+  "policy": {
+    "chunk_size": 64,
+    "backbone": "dinov2_vits14",
+    "hidden_dim": 256,
+    "dim_feedforward": 3200,
+    "vae_enc_layers": 4,
+    "tr_enc_layers": 4,
+    "tr_dec_layers": 7,
+    "nheads": 8,
+    "kl_weight": 10.0,
+    "dropout": 0.1,
+    "execute_chunk_steps": 32,
+    "inference_every_steps": 4,
+    "temporal_agg_decay": 0.01
+  },
+  "tasks": [
+    {"id": "L09", "suite": "libero_90", "task_index": 9, "test_starts": 20},
+    {"id": "L13", "suite": "libero_90", "task_index": 13, "test_starts": 20},
+    {"id": "L19", "suite": "libero_90", "task_index": 19, "test_starts": 24},
+    {"id": "L21", "suite": "libero_90", "task_index": 21, "test_starts": 20},
+    {"id": "L37", "suite": "libero_90", "task_index": 37, "test_starts": 20},
+    {"id": "L38", "suite": "libero_90", "task_index": 38, "test_starts": 30},
+    {"id": "L39", "suite": "libero_90", "task_index": 39, "test_starts": 20},
+    {"id": "L42", "suite": "libero_90", "task_index": 42, "test_starts": 30},
+    {"id": "L43", "suite": "libero_90", "task_index": 43, "test_starts": 20},
+    {"id": "L49", "suite": "libero_90", "task_index": 49, "test_starts": 20},
+    {"id": "L51", "suite": "libero_90", "task_index": 51, "test_starts": 20},
+    {"id": "L58", "suite": "libero_90", "task_index": 58, "test_starts": 20},
+    {"id": "L60", "suite": "libero_90", "task_index": 60, "test_starts": 20},
+    {"id": "L69", "suite": "libero_90", "task_index": 69, "test_starts": 20},
+    {"id": "L85", "suite": "libero_90", "task_index": 85, "test_starts": 20},
+    {"id": "S02", "suite": "libero_spatial", "task_index": 2, "test_starts": 24},
+    {"id": "S08", "suite": "libero_spatial", "task_index": 8, "test_starts": 24}
+  ]
+}

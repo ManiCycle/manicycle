@@ -1,0 +1,27 @@
+{
+  "task": "bowl_placement",
+  "control_hz": 30,
+  "action_dim": 8,
+  "state_dim": 8,
+  "chunk_size": 64,
+  "execute_steps": 32,
+  "temporal_agg_decay": 0.01,
+  "cameras": [
+    "overhead",
+    "active_wrist"
+  ],
+  "arms": {
+    "active_ip": "192.0.2.10"
+  },
+  "twin": {
+    "table_z_m": 0.0,
+    "min_table_clearance_m": 0.015,
+    "min_obstacle_clearance_m": 0.025
+  },
+  "wsp": {
+    "guard_weight": 12.0,
+    "ridge": 0.02,
+    "max_step_change": [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.02],
+    "max_guard_ratio": 0.25
+  }
+}

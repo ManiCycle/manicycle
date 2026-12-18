@@ -1,0 +1,30 @@
+{
+  "task": "bimanual_cup_handover",
+  "control_hz": 30,
+  "action_dim": 16,
+  "state_dim": 16,
+  "chunk_size": 64,
+  "execute_steps": 32,
+  "temporal_agg_decay": 0.01,
+  "cameras": [
+    "external",
+    "left_wrist",
+    "right_wrist"
+  ],
+  "arms": {
+    "left_ip": "192.0.2.10",
+    "right_ip": "192.0.2.11"
+  },
+  "twin": {
+    "table_z_m": 0.0,
+    "min_table_clearance_m": 0.015,
+    "min_inter_arm_clearance_m": 0.05
+  },
+  "wsp": {
+    "giver_jaw_row_left": 7,
+    "giver_jaw_row_right": 15,
+    "target_release_width_m": 0.038,
+    "max_guard_change_m": 0.002,
+    "ridge": 0.01
+  }
+}

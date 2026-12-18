@@ -1,0 +1,24 @@
+{
+  "task": "coin_insertion",
+  "control_hz": 10,
+  "action_dim": 6,
+  "state_dim": 6,
+  "chunk_size": 64,
+  "ensemble_window": 40,
+  "max_episode_s": 85,
+  "cameras": [
+    "third_person_rgb"
+  ],
+  "image_height": 224,
+  "image_width": 308,
+  "robot": {
+    "port": "/dev/ttyACM0",
+    "robot_id": "follower",
+    "max_step_deg": 5.0
+  },
+  "wsp": {
+    "default_rows": [1, 5],
+    "ridge": 0.35,
+    "guard_weight": 10.0
+  }
+}
