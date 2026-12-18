@@ -46,7 +46,7 @@ uv run python -m unittest discover -s tests -v
 ## Citation
 
 ```bibtex
-@misc{jiang2026manicycle,
+@misc{2026manicycle,
   title  = {{ManiCycle}: Closing the Loop on Policy Self-Improvement with Weight Editing},
   author = {Jiang, Guangqi and Qu, Guanxing and Wang, Ningyue and Chen, Mengyu and
             Jia, Jia and Xu, Huazhe and Zou, Xueyan},
