@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 import json
+import os
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 import tomllib
 import unittest
 
@@ -17,12 +20,38 @@ DISALLOWED_PATTERNS = {
 }
 
 
+def release_files(root: Path) -> Iterator[Path]:
+    """Prune local environments before scanning project files, including in source archives."""
+    ignored = {".git", "__pycache__", ".pytest_cache", ".ruff_cache"}
+    for directory, dirs, files in os.walk(root):
+        base = Path(directory)
+        dirs[:] = sorted(
+            name for name in dirs
+            if name not in ignored and not name.startswith(".venv")
+            and not (base / name / "pyvenv.cfg").is_file()
+        )
+        for name in sorted(files):
+            path = base / name
+            if path.is_file():
+                yield path
+
+
 class ReleaseIntegrityTest(unittest.TestCase):
+    def test_release_scan_excludes_environments_but_keeps_project_files(self) -> None:
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            sources = {"README.md", "src/policy.py", ".github/workflows/test.yml"}
+            generated = {".venv/bin/activate", ".venv-dev/lib/dep.py", "env/pyvenv.cfg", "env/lib/dep.py"}
+            for name in sources | generated:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            self.assertEqual({p.relative_to(root).as_posix() for p in release_files(root)}, sources)
+
+
     def test_all_python_json_toml_files_parse(self) -> None:
         py_count = 0
-        for path in sorted(ROOT.rglob("*")):
-            if ".git" in path.parts or "__pycache__" in path.parts or not path.is_file():
-                continue
+        for path in release_files(ROOT):
             if path.suffix == ".py":
                 compile(path.read_bytes(), str(path.relative_to(ROOT)), "exec")
                 py_count += 1
@@ -46,9 +75,7 @@ class ReleaseIntegrityTest(unittest.TestCase):
     def test_no_hardcoded_local_paths_emails_or_private_ips(self) -> None:
         this_file = Path(__file__).resolve()
         violations: list[str] = []
-        for path in sorted(ROOT.rglob("*")):
-            if ".git" in path.parts or "__pycache__" in path.parts or not path.is_file():
-                continue
+        for path in release_files(ROOT):
             if path.resolve() == this_file:
                 continue
             if path.suffix not in {".py", ".json", ".toml", ".md", ".csv", ".txt", ".yaml", ".yml", ""}:

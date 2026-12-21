@@ -2,7 +2,13 @@
 
 **Closing the Loop on Policy Self-Improvement with Weight Editing**
 
-ManiCycle is an autonomous manipulation framework that develops task and reset programs, screens trajectories in a digital twin, collects verified demonstrations, trains an Action Chunking Transformer (ACT), diagnoses closed-loop rollout failures, and improves policies through either targeted DAgger fine-tuning or direct weight-space programming (WSP).
+[**Project website**](https://manicycle.github.io/) · [**arXiv**](https://arxiv.org/abs/2612.30834) · [**Paper (PDF)**](https://manicycle.github.io/ManiCycle.pdf) · [**Real-robot demos**](https://manicycle.github.io/#real-robots) · [**Quick start**](#quick-start)
+
+[![ManiCycle — two robot arms passing a cup. Watch the paired policy rollouts.](https://manicycle.github.io/assets/showcase/manicycle-social.jpg)](https://manicycle.github.io/#hardware-demos)
+
+After task and workstation setup, a coding agent develops task and reset programs, screens trajectories in a digital twin, collects verified demonstrations and trains an Action Chunking Transformer (ACT).
+
+The agent diagnoses where a rollout first goes wrong. It then edits selected weights with **Weight-Space Programming (WSP)** or collects targeted corrections for **DAgger-style fine-tuning**. It evaluates the original and updated policies from the same held-out starts.
 
 This repository provides the core ManiCycle framework and reference workflows without raw demonstrations, trained checkpoints, or workstation-specific calibrations.
 
